@@ -1,553 +1,163 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تهنئة لأمينة بمناسبة حفظ القرآن الكريم</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Noto Naskh Arabic', serif;
-            background: linear-gradient(135deg, #0a3d1e 0%, #1a5c36 50%, #0a3d1e 100%);
-            color: #fff;
-            min-height: 100vh;
-            padding: 20px;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="0" y="60" font-size="60" fill="rgba(255,255,255,0.03)">﷽</text></svg>');
-            z-index: -1;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            text-align: center;
-            padding: 30px 0;
-            position: relative;
-        }
-
-        .header-content {
-            background: rgba(255, 215, 0, 0.1);
-            border-radius: 20px;
-            padding: 30px;
-            border: 2px solid rgba(255, 215, 0, 0.3);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-            color: #ffd700;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-            line-height: 1.3;
-        }
-
-        .subtitle {
-            font-size: 1.8rem;
-            color: #b8e0c7;
-            margin-bottom: 20px;
-        }
-
-        .ramadan-info {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
-        .moon-icon {
-            font-size: 3rem;
-            color: #ffd700;
-            animation: moonGlow 3s infinite alternate;
-        }
-
-        @keyframes moonGlow {
-            from { filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5)); }
-            to { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9)); }
-        }
-
-        .quran-icon {
-            font-size: 2.5rem;
-            color: #ffd700;
-            margin: 0 10px;
-        }
-
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        @media (max-width: 992px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .card-title {
-            font-size: 2rem;
-            color: #ffd700;
-            margin-bottom: 20px;
-            text-align: center;
-            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
-            padding-bottom: 10px;
-        }
-
-        .message {
-            font-size: 1.5rem;
-            line-height: 1.8;
-            text-align: justify;
-            margin-bottom: 20px;
-        }
-
-        .verse {
-            font-size: 1.6rem;
-            line-height: 1.8;
-            text-align: center;
-            color: #b8e0c7;
-            font-style: italic;
-            margin: 25px 0;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 15px;
-            border-right: 5px solid #ffd700;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        @media (max-width: 768px) {
-            .features {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .feature-box {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            padding: 25px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .feature-box:hover {
-            background: rgba(255, 215, 0, 0.1);
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            color: #ffd700;
-            margin-bottom: 15px;
-        }
-
-        .feature-title {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            color: #ffd700;
-        }
-
-        .feature-desc {
-            font-size: 1.2rem;
-            line-height: 1.6;
-        }
-
-        .final-message {
-            text-align: center;
-            padding: 40px;
-            background: rgba(255, 215, 0, 0.05);
-            border-radius: 20px;
-            margin-top: 30px;
-            border: 2px solid rgba(255, 215, 0, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .final-message::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, #ffd700, #1a5c36, #ffd700);
-        }
-
-        .final-title {
-            font-size: 2.5rem;
-            color: #ffd700;
-            margin-bottom: 25px;
-        }
-
-        .final-text {
-            font-size: 1.8rem;
-            line-height: 1.9;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .decoration {
-            position: absolute;
-            font-size: 3rem;
-            color: rgba(255, 215, 0, 0.1);
-            z-index: -1;
-        }
-
-        .decoration-1 {
-            top: 10%;
-            left: 5%;
-        }
-
-        .decoration-2 {
-            top: 15%;
-            right: 10%;
-            transform: rotate(45deg);
-        }
-
-        .decoration-3 {
-            bottom: 20%;
-            left: 8%;
-            transform: rotate(-30deg);
-        }
-
-        .decoration-4 {
-            bottom: 10%;
-            right: 5%;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 30px 0;
-            margin-top: 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #b8e0c7;
-            font-size: 1.2rem;
-        }
-
-        .prayer {
-            font-size: 1.8rem;
-            color: #ffd700;
-            margin-top: 20px;
-            font-weight: bold;
-        }
-
-        .stars {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .star {
-            position: absolute;
-            background-color: #fff;
-            border-radius: 50%;
-            animation: twinkle 5s infinite;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; }
-            50% { opacity: 1; }
-        }
-
-        .audio-control {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: rgba(255, 215, 0, 0.2);
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 100;
-            border: 2px solid rgba(255, 215, 0, 0.5);
-            transition: all 0.3s ease;
-        }
-
-        .audio-control:hover {
-            background: rgba(255, 215, 0, 0.3);
-            transform: scale(1.1);
-        }
-
-        .audio-icon {
-            font-size: 1.8rem;
-            color: #ffd700;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .subtitle {
-                font-size: 1.5rem;
-            }
-            
-            .message, .final-text {
-                font-size: 1.3rem;
-            }
-            
-            .verse {
-                font-size: 1.4rem;
-            }
-            
-            .card-title, .final-title {
-                font-size: 1.8rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04130d">
+<title>تهنئة لأمينة بمناسبة حفظ القرآن الكريم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri+Quran&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- مؤثر النجوم -->
-    <div class="stars" id="stars"></div>
-    
-    <!-- زر التحكم بالموسيقى -->
-    <div class="audio-control" id="audioControl">
-        <i class="fas fa-music audio-icon" id="audioIcon"></i>
-    </div>
-    
-    <!-- الزخارف -->
-    <div class="decoration decoration-1">﷽</div>
-    <div class="decoration decoration-2">﴾﴿</div>
-    <div class="decoration decoration-3">۞</div>
-    <div class="decoration decoration-4">۩</div>
-    
-    <div class="container">
-        <header>
-            <div class="header-content">
-                <h1>مُبَارَكٌ لَكِ يَا أَمِينَةَ</h1>
-                <div class="subtitle">بِمُنَاسَبَةِ حِفْظِ القُرْآنِ الكَرِيمِ فِي شَهْرِ رَمَضَانَ المُبَارَكِ</div>
-                
-                <div class="ramadan-info">
-                    <i class="fas fa-moon moon-icon"></i>
-                    <span style="font-size: 1.5rem;">شهر الخير والبركات والقرآن</span>
-                    <i class="fas fa-book-quran quran-icon"></i>
-                </div>
-            </div>
-        </header>
-        
-        <div class="main-content">
-            <div class="card">
-                <h2 class="card-title">كلمة التهنئة</h2>
-                <p class="message">
-                    بقلوبٍ ملؤها الفرح والسرور، وبأسمى آيات التهاني والتبريكات، نرفع لكِ أصدق التهاني بمناسبة حفظكِ لكتاب الله الكريم. لقد منَّ الله عليكِ بنعمة عظيمة، فحفظ القرآن ليس مجرد حفظ لكلمات، بل هو حفظ لقلبكِ وروحكِ، هو نورٌ يضيء دربكِ، ورفيقٌ يؤنس وحدتكِ، وشفيعٌ لكِ يوم القيامة.
-                </p>
-                <p class="message">
-                    في شهر رمضان المبارك، شهر القرآن، تكون هذه المناسبة أكثر بهجة وروحانية. ففي هذا الشهر الفضيل نزل القرآن هدى للناس وبينات من الهدى والفرقان. فكونكِ قد أتممتِ حفظه في هذا الشهر هو دلالة على توفيق الله لكِ واختياره لكِ لهذه المنزلة الرفيعة.
-                </p>
-                <div class="verse">
-                    ﴿إِنَّ هَـٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ وَيُبَشِّرُ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْرًا كَبِيرًا﴾
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2 class="card-title">فضائل حفظ القرآن</h2>
-                <div class="features">
-                    <div class="feature-box">
-                        <i class="fas fa-crown feature-icon"></i>
-                        <h3 class="feature-title">مكانة عالية</h3>
-                        <p class="feature-desc">حامل القرآن يكون مع الملائكة الكرام البررة</p>
-                    </div>
-                    <div class="feature-box">
-                        <i class="fas fa-lightbulb feature-icon"></i>
-                        <h3 class="feature-title">نور وهداية</h3>
-                        <p class="feature-desc">القرآن نور يضيء الطريق ويهدي إلى الصراط المستقيم</p>
-                    </div>
-                    <div class="feature-box">
-                        <i class="fas fa-hands-praying feature-icon"></i>
-                        <h3 class="feature-title">شفاعة يوم القيامة</h3>
-                        <p class="feature-desc">القرآن يشفع لصاحبه يوم القيامة</p>
-                    </div>
-                </div>
-                <p class="message">
-                    لقد ذكر النبي صلى الله عليه وسلم أن أهل القرآن هم أهل الله وخاصته، وأن من تعلم القرآن وعلمه فذلك خير الدنيا والآخرة. فاحرصي يا أمينة على مراجعة القرآن وتعاهده، وتدبر معانيه، والعمل بأحكامه، واتخاذه منهج حياة.
-                </p>
-                <div class="verse">
-                    ﴿وَهَـٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ فَاتَّبِعُوهُ وَاتَّقُوا لَعَلَّكُمْ تُرْحَمُونَ﴾
-                </div>
-            </div>
-        </div>
-        
-        <div class="final-message">
-            <h2 class="final-title">كلمة ختامية</h2>
-            <p class="final-text">
-                يا أمينة، لقد أفلحتِ ووفقتِ لخيري الدنيا والآخرة. لقد حملتِ في صدركِ كلام رب العالمين، فأبشري بوعد الله الصادق. جعلكِ الله من أهل القرآن الذين هم أهل الله وخاصته، ورفع بكِ القرآن درجات في الجنة. 
-                <br><br>
-                ليكن هذا الإنجاز العظيم بداية طريق لا نهاية له، طريق التدبر والعمل والتبليغ. حفظكِ للقرآن هو أمانة عظيمة في عنقكِ، فاحفظيه يحفظكِ، واعملي به يرفعكِ الله في الدنيا والآخرة.
-                <br><br>
-                <span style="color:#ffd700; font-weight:bold;">مباركٌ لكِ هذا الإنجاز، وجعله الله في ميزان حسناتكِ، ورفع بكِ درجاتكِ في جنات النعيم.</span>
-            </p>
-            <div class="prayer">
-                اللهم اجعل القرآن ربيع قلوبنا، ونور صدورنا، وجلاء أحزاننا
-            </div>
-        </div>
-        
-        <footer class="footer">
-            <p>كل عام وأنتِ إلى الله أقرب، وبكتابه أتقن، وبطاعته أحرص</p>
-            <p>© 2023 تهنئة بمناسبة حفظ القرآن الكريم في شهر رمضان المبارك</p>
-        </footer>
-    </div>
-    
-    <audio id="backgroundAudio" loop>
-        <source src="https://www.islamweb.net/php/athan/athan2.mp3" type="audio/mpeg">
-    </audio>
+<body class="lock">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bfs" viewBox="0 0 60 52"><g class="wl"><path d="M30 24C20 2 2 0 2 14c0 10 12 16 28 12z" fill="var(--b1)"/><path d="M30 28C16 28 6 38 12 46c6 5 14-4 18-16z" fill="var(--b2)"/><circle cx="14" cy="13" r="3" fill="#fff" opacity=".7"/></g><g class="wr"><path d="M30 24C40 2 58 0 58 14c0 10-12 16-28 12z" fill="var(--b1)"/><path d="M30 28C44 28 54 38 48 46c-6 5-14-4-18-16z" fill="var(--b2)"/><circle cx="46" cy="13" r="3" fill="#fff" opacity=".7"/></g><rect x="28.6" y="14" width="2.8" height="26" rx="1.4" fill="#fff6d6"/><path d="M29 14c-3-6-6-8-8-8M31 14c3-6 6-8 8-8" stroke="#fff6d6" stroke-width="1" fill="none"/></symbol></defs></svg>
+<div class="bg"></div><div class="pattern"></div><canvas id="sky"></canvas><div id="bar"></div>
 
-    <script>
-        // إنشاء النجوم
-        function createStars() {
-            const starsContainer = document.getElementById('stars');
-            const starCount = 150;
-            
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.classList.add('star');
-                
-                // حجم عشوائي للنجوم
-                const size = Math.random() * 3 + 1;
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                
-                // موقع عشوائي
-                star.style.left = `${Math.random() * 100}%`;
-                star.style.top = `${Math.random() * 100}%`;
-                
-                // تأخير عشوائي للوميض
-                star.style.animationDelay = `${Math.random() * 5}s`;
-                
-                starsContainer.appendChild(star);
-            }
-        }
-        
-        // التحكم بالموسيقى
-        const audioControl = document.getElementById('audioControl');
-        const audioIcon = document.getElementById('audioIcon');
-        const backgroundAudio = document.getElementById('backgroundAudio');
-        let isPlaying = false;
-        
-        audioControl.addEventListener('click', function() {
-            if (isPlaying) {
-                backgroundAudio.pause();
-                audioIcon.classList.remove('fa-volume-up');
-                audioIcon.classList.add('fa-volume-mute');
-            } else {
-                backgroundAudio.play().catch(e => {
-                    console.log("لم يتمكن المستخدم من تشغيل الصوت تلقائيًا");
-                    // في حالة رفض المتصفح للتشغيل التلقائي، نعرض رسالة
-                    alert("لسماع الأذان، يرجى النقر على زر التشغيل يدويًا");
-                });
-                audioIcon.classList.remove('fa-volume-mute');
-                audioIcon.classList.add('fa-volume-up');
-            }
-            isPlaying = !isPlaying;
-        });
-        
-        // تأثيرات عند التمرير
-        function handleScroll() {
-            const cards = document.querySelectorAll('.card');
-            const windowHeight = window.innerHeight;
-            
-            cards.forEach(card => {
-                const cardTop = card.getBoundingClientRect().top;
-                const cardVisible = 150;
-                
-                if (cardTop < windowHeight - cardVisible) {
-                    card.style.opacity = "1";
-                    card.style.transform = "translateY(0)";
-                }
-            });
-        }
-        
-        // تهيئة تأثيرات التمرير
-        window.addEventListener('scroll', handleScroll);
-        
-        // تهيئة الصفحة عند التحميل
-        document.addEventListener('DOMContentLoaded', function() {
-            createStars();
-            
-            // بدء تأثيرات الدخول
-            setTimeout(() => {
-                handleScroll();
-            }, 100);
-            
-            // إظهار رسالة ترحيبية
-            setTimeout(() => {
-                alert("تهانينا لأمينة بمناسبة حفظ القرآن الكريم! جعل الله هذا الإنجاز في ميزان حسناتها.");
-            }, 1500);
-        });
-        
-        // تأثير كتابة النص الرئيسي (اختياري)
-        function typeWriterEffect() {
-            const title = document.querySelector('h1');
-            const originalText = title.textContent;
-            title.textContent = '';
-            let i = 0;
-            
-            function typeWriter() {
-                if (i < originalText.length) {
-                    title.textContent += originalText.charAt(i);
-                    i++;
-                    setTimeout(typeWriter, 100);
-                }
-            }
-            
-            setTimeout(typeWriter, 500);
-        }
-        
-        // تفعيل تأثير الكتابة بعد تحميل الصفحة
-        window.onload = function() {
-            typeWriterEffect();
-        };
-    </script>
+<div id="gate">
+  <div class="grays"></div>
+  <svg class="star8" viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><g fill="none" stroke="url(#g1)" stroke-width="2"><rect x="18" y="18" width="64" height="64"/><rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="14" fill="url(#g1)" stroke="none" opacity=".9"/></g></svg>
+  <div class="scenes">
+    <div class="sc z"><small>بسم الله الرحمن الرحيم</small><p>﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p></div>
+    <div class="sc b"><small>تشجيع</small><p>كم سهرتِ، وكم صبرتِ، وكم أعدتِ الآية حتى ثبتت.</p></div>
+    <div class="sc r"><small>تهنئة</small><p>اليوم تجنين ثمرة كل ذلك: حفظتِ كتاب الله.</p></div>
+    <div class="sc l"><small>فخر</small><p>أنتِ فخرٌ لأهلكِ، وقدوةٌ لمن حولكِ، ونورٌ في كل مكان.</p></div>
+    <div class="sc z nm"><small>مبارك لكِ</small><p class="big">أَمِينَة</p></div>
+    <div class="sc b"><small>هدية</small><p>وهذا الموقع هديةٌ صغيرة لكِ. تفضّلي بالدخول.</p></div>
+  </div>
+  <div class="fx" id="fxg"></div>
+  <div class="gprog"><i id="gp"></i></div>
+  <button id="skip" class="skip">تخطي <i class="fa-solid fa-angles-left"></i></button>
+</div>
+
+<button id="audio" aria-label="الصوت"><i class="fa-solid fa-volume-xmark" id="aicon"></i></button>
+
+<header class="hero">
+  <div class="fx" id="fxh"></div>
+  <div class="moon"><svg viewBox="0 0 100 100"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#d9a93a"/></linearGradient></defs><path d="M62 10a40 40 0 1 0 28 66A34 34 0 0 1 62 10z" fill="url(#g2)"/><path d="M78 22l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7-5.9-3.7-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z" fill="#fff6d6"/></svg></div>
+  <div class="kicker">بسم الله الرحمن الرحيم</div>
+  <h1 id="h1"><span class="w">مُبَارَكٌ</span> <span class="w">لَكِ</span> <span class="w">يَا</span> <span class="w">أَمِينَةَ</span></h1>
+  <p class="sub" id="sub">بِمُنَاسَبَةِ حِفْظِ القُرْآنِ الكَرِيمِ فِي شَهْرِ رَمَضَانَ المُبَارَكِ</p>
+  <div class="rot" id="rot"><span class="on">نورٌ في قلبكِ، وتاجٌ على رأسكِ</span><span>هنيئًا لكِ صحبة كتاب الله</span><span>اللهم اجعلها من أهل القرآن</span><span>ما أجمل أن يكون القرآن في الصدر</span></div>
+  <div class="chips" id="chips">
+    <span class="chip"><i class="fa-solid fa-moon"></i> شهر الخير والبركات والقرآن</span>
+    <span class="chip"><i class="fa-solid fa-book-quran"></i> حافظة لكتاب الله</span>
+  </div>
+  <div class="scroll"><i class="fa-solid fa-chevron-down"></i></div>
+</header>
+
+<main>
+  <section>
+    <h2 class="title rv"><i class="fa-solid fa-star"></i> كلمة التهنئة <i class="fa-solid fa-star"></i></h2>
+    <div class="glass rv">
+      <div class="spot"></div>
+      <p class="msg">بقلوبٍ ملؤها الفرح والسرور، وبأسمى آيات التهاني والتبريكات، نرفع لكِ أصدق التهاني بمناسبة حفظكِ لكتاب الله الكريم. لقد منَّ الله عليكِ بنعمة عظيمة، فحفظ القرآن ليس مجرد حفظ لكلمات، بل هو حفظ لقلبكِ وروحكِ، هو نورٌ يضيء دربكِ، ورفيقٌ يؤنس وحدتكِ، وشفيعٌ لكِ يوم القيامة.</p>
+      <p class="msg">في شهر رمضان المبارك، شهر القرآن، تكون هذه المناسبة أكثر بهجة وروحانية. ففي هذا الشهر الفضيل نزل القرآن هدى للناس وبينات من الهدى والفرقان. فكونكِ قد أتممتِ حفظه في هذا الشهر هو دلالة على توفيق الله لكِ واختياره لكِ لهذه المنزلة الرفيعة.</p>
+      <div class="verse">﴿إِنَّ هَـٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ وَيُبَشِّرُ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْرًا كَبِيرًا﴾</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title rv"><i class="fa-solid fa-star"></i> فضائل حفظ القرآن <i class="fa-solid fa-star"></i></h2>
+    <div class="grid">
+      <div class="fb rv"><div class="ic"><i class="fa-solid fa-crown"></i></div><h3>مكانة عالية</h3><p>حامل القرآن يكون مع الملائكة الكرام البررة</p></div>
+      <div class="fb rv"><div class="ic"><i class="fa-solid fa-lightbulb"></i></div><h3>نور وهداية</h3><p>القرآن نور يضيء الطريق ويهدي إلى الصراط المستقيم</p></div>
+      <div class="fb rv"><div class="ic"><i class="fa-solid fa-hands-praying"></i></div><h3>شفاعة يوم القيامة</h3><p>القرآن يشفع لصاحبه يوم القيامة</p></div>
+    </div>
+    <div class="glass rv">
+      <div class="spot"></div>
+      <p class="msg">لقد ذكر النبي صلى الله عليه وسلم أن أهل القرآن هم أهل الله وخاصته، وأن من تعلم القرآن وعلمه فذلك خير الدنيا والآخرة. فاحرصي يا أمينة على مراجعة القرآن وتعاهده، وتدبر معانيه، والعمل بأحكامه، واتخاذه منهج حياة.</p>
+      <div class="verse">﴿وَهَـٰذَا كِتَابٌ أَنزَلْنَاهُ مُبَارَكٌ فَاتَّبِعُوهُ وَاتَّقُوا لَعَلَّكُمْ تُرْحَمُونَ﴾</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title rv"><i class="fa-solid fa-star"></i> من هدي النبي ﷺ <i class="fa-solid fa-star"></i></h2>
+    <div class="hd">
+      <div class="hc rv"><i class="fa-solid fa-quote-right"></i><q>«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</q><small>رواه البخاري</small></div>
+      <div class="hc rv"><i class="fa-solid fa-quote-right"></i><q>«الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ»</q><small>متفق عليه</small></div>
+      <div class="hc rv"><i class="fa-solid fa-quote-right"></i><q>«اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ»</q><small>رواه مسلم</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title rv"><i class="fa-solid fa-heart"></i> رسائل من القلب <i class="fa-solid fa-heart"></i></h2>
+    <div class="wishes">
+      <div class="w1 rv"><i class="fa-solid fa-sun"></i><p>أشرق يومكِ بنور القرآن، وأشرقت معه أيامنا كلها.</p></div>
+      <div class="w1 rv"><i class="fa-solid fa-seedling"></i><p>غرستِ آية بعد آية حتى صار قلبكِ بستانًا من نور.</p></div>
+      <div class="w1 rv"><i class="fa-solid fa-medal"></i><p>إنجازكِ وسام على صدركِ، وفخر لكل من يعرفكِ.</p></div>
+      <div class="w1 rv"><i class="fa-solid fa-feather"></i><p>جعل الله القرآن في قلبكِ سكينة، وفي لسانكِ عذوبة.</p></div>
+      <div class="w1 rv"><i class="fa-solid fa-mosque"></i><p>بارك الله في وقتكِ وعلمكِ وعمركِ، وزادكِ توفيقًا.</p></div>
+      <div class="w1 rv"><i class="fa-solid fa-gem"></i><p>أنتِ جوهرة في زمنٍ قلّ فيه من يصبر على الحفظ.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title rv"><i class="fa-solid fa-route"></i> وصايا لحافظة القرآن <i class="fa-solid fa-route"></i></h2>
+    <div class="tl">
+      <div class="st rv"><b>١</b><h4>راجعي كل يوم</h4><p>وردٌ ثابت ولو قليل، فالمراجعة هي سرّ الثبات.</p></div>
+      <div class="st rv"><b>٢</b><h4>تدبّري المعاني</h4><p>اقرئي التفسير ببساطة، فالفهم يزيد الحفظ رسوخًا.</p></div>
+      <div class="st rv"><b>٣</b><h4>اعملي بما تحفظين</h4><p>اجعلي القرآن خُلُقًا يمشي على الأرض.</p></div>
+      <div class="st rv"><b>٤</b><h4>علّمي غيركِ</h4><p>من بركة العلم أن تعلّمي منه ما استطعتِ.</p></div>
+      <div class="st rv"><b>٥</b><h4>أكثري من الدعاء</h4><p>اسألي الله الثبات، فالحفظ فضل منه وتوفيق.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title rv"><i class="fa-solid fa-seedling"></i> نصائح لأمينة <i class="fa-solid fa-seedling"></i></h2>
+    <div class="tabs rv" id="tabs"><button class="tab on" data-p="0">الاستمرار</button><button class="tab" data-p="1">الصبر</button><button class="tab" data-p="2">الإخلاص</button><button class="tab" data-p="3">الثبات والتدبر</button></div>
+    <div class="pan on rv"><div class="tp"><i class="fa-solid fa-calendar-check"></i><p>اجعلي لكِ وردًا يوميًا ثابتًا ولو صفحة واحدة، فالقليل الدائم خير من كثير منقطع.</p></div><div class="tp"><i class="fa-solid fa-clock"></i><p>اربطي المراجعة بصلاة معينة، فيصير الوقت عادة لا تحتاج إلى قرار.</p></div><div class="tp"><i class="fa-solid fa-user-group"></i><p>اتخذي رفيقة تراجعين معها، فالرفقة الصالحة تعين على الاستمرار.</p></div><div class="tp"><i class="fa-solid fa-fire"></i><p>لا تدعي يومًا يمر بلا آية، ولو دقائق قليلة في آخر الليل.</p></div></div>
+    <div class="pan"><div class="tp"><i class="fa-solid fa-hourglass-half"></i><p>النسيان طبيعي، فأعيدي بهدوء ولا تيأسي. كل إعادة تثبّت الحفظ أكثر.</p></div><div class="tp"><i class="fa-solid fa-book-quran"></i><p>﴿إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ﴾</p></div><div class="tp"><i class="fa-solid fa-mountain"></i><p>الإتقان يأتي بالتكرار الهادئ، لا بالعجلة ولا بالضغط على النفس.</p></div><div class="tp"><i class="fa-solid fa-feather"></i><p>إذا ثقلت النفس فخففي الكمّ وحافظي على الاستمرار، فالمهم ألا ينقطع الحبل.</p></div></div>
+    <div class="pan"><div class="tp"><i class="fa-solid fa-heart"></i><p>جددي نيتكِ كل فترة: أنتِ تحفظين لله وحده، لا لمدح الناس.</p></div><div class="tp"><i class="fa-solid fa-hand-holding-heart"></i><p>اجعلي لكِ في التلاوة خلوة صادقة مع ربكِ، فيها دموع وسكينة.</p></div><div class="tp"><i class="fa-solid fa-eye-slash"></i><p>لا تنتظري الثناء، فخير العمل ما كان خفيًا ثابتًا.</p></div><div class="tp"><i class="fa-solid fa-person-praying"></i><p>أكثري من الدعاء: اللهم ثبّت حفظي ولا تنسني منه شيئًا.</p></div></div>
+    <div class="pan"><div class="tp"><i class="fa-solid fa-lightbulb"></i><p>اقرئي تفسير الآيات التي تراجعينها، فالفهم يربط الكلمات في القلب.</p></div><div class="tp"><i class="fa-solid fa-moon"></i><p>تأملي قصص القرآن واسألي نفسكِ: ماذا تعلّمني هذه الآية اليوم؟</p></div><div class="tp"><i class="fa-solid fa-person-walking"></i><p>اختاري آية كل أسبوع واعملي بها، حتى يصير القرآن سلوكًا لا حفظًا فقط.</p></div><div class="tp"><i class="fa-solid fa-headphones"></i><p>استمعي إلى قارئ تحبين صوته، فالأذن تعين اللسان على الإتقان.</p></div></div>
+  </section>
+
+  <section id="game">
+    <h2 class="title rv"><i class="fa-solid fa-gift"></i> صناديق أمينة <i class="fa-solid fa-gift"></i></h2>
+    <p class="gh rv">ستة صناديق، في كل صندوق رسالة لكِ. اختاري صندوقًا لتفتحيه.</p>
+    <div class="boxes"><button class="bx rv" data-i="0" style="--c:#f4cf72" aria-label="تاج الوقار"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8a5a"/><stop offset="1" stop-color="#0b3b28"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><ellipse class="glow" cx="60" cy="60" rx="44" ry="26" fill="var(--c)" opacity=".5"/><rect x="20" y="52" width="80" height="48" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="52" width="12" height="48" fill="url(#bg)"/><g class="lid"><rect x="14" y="34" width="92" height="22" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="34" width="12" height="22" fill="url(#bg)"/><path d="M60 34c-14-20-30-10-18-2 6 4 14 2 18 2zM60 34c14-20 30-10 18-2-6 4-14 2-18 2z" fill="none" stroke="url(#bg)" stroke-width="3"/></g></svg><span class="nm"><i class="fa-solid fa-crown"></i>تاج الوقار</span></button><button class="bx rv" data-i="1" style="--c:#8ff0c0" aria-label="نور الآيات"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8a5a"/><stop offset="1" stop-color="#0b3b28"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><ellipse class="glow" cx="60" cy="60" rx="44" ry="26" fill="var(--c)" opacity=".5"/><rect x="20" y="52" width="80" height="48" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="52" width="12" height="48" fill="url(#bg)"/><g class="lid"><rect x="14" y="34" width="92" height="22" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="34" width="12" height="22" fill="url(#bg)"/><path d="M60 34c-14-20-30-10-18-2 6 4 14 2 18 2zM60 34c14-20 30-10 18-2-6 4-14 2-18 2z" fill="none" stroke="url(#bg)" stroke-width="3"/></g></svg><span class="nm"><i class="fa-solid fa-lightbulb"></i>نور الآيات</span></button><button class="bx rv" data-i="2" style="--c:#ffd9a0" aria-label="دعوة صادقة"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8a5a"/><stop offset="1" stop-color="#0b3b28"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><ellipse class="glow" cx="60" cy="60" rx="44" ry="26" fill="var(--c)" opacity=".5"/><rect x="20" y="52" width="80" height="48" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="52" width="12" height="48" fill="url(#bg)"/><g class="lid"><rect x="14" y="34" width="92" height="22" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="34" width="12" height="22" fill="url(#bg)"/><path d="M60 34c-14-20-30-10-18-2 6 4 14 2 18 2zM60 34c14-20 30-10 18-2-6 4-14 2-18 2z" fill="none" stroke="url(#bg)" stroke-width="3"/></g></svg><span class="nm"><i class="fa-solid fa-hands-praying"></i>دعوة صادقة</span></button><button class="bx rv" data-i="3" style="--c:#9fd8ff" aria-label="ثمرة الصبر"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8a5a"/><stop offset="1" stop-color="#0b3b28"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><ellipse class="glow" cx="60" cy="60" rx="44" ry="26" fill="var(--c)" opacity=".5"/><rect x="20" y="52" width="80" height="48" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="52" width="12" height="48" fill="url(#bg)"/><g class="lid"><rect x="14" y="34" width="92" height="22" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="34" width="12" height="22" fill="url(#bg)"/><path d="M60 34c-14-20-30-10-18-2 6 4 14 2 18 2zM60 34c14-20 30-10 18-2-6 4-14 2-18 2z" fill="none" stroke="url(#bg)" stroke-width="3"/></g></svg><span class="nm"><i class="fa-solid fa-hourglass-half"></i>ثمرة الصبر</span></button><button class="bx rv" data-i="4" style="--c:#ffb3c7" aria-label="فرحة الوالدين"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8a5a"/><stop offset="1" stop-color="#0b3b28"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><ellipse class="glow" cx="60" cy="60" rx="44" ry="26" fill="var(--c)" opacity=".5"/><rect x="20" y="52" width="80" height="48" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="52" width="12" height="48" fill="url(#bg)"/><g class="lid"><rect x="14" y="34" width="92" height="22" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="34" width="12" height="22" fill="url(#bg)"/><path d="M60 34c-14-20-30-10-18-2 6 4 14 2 18 2zM60 34c14-20 30-10 18-2-6 4-14 2-18 2z" fill="none" stroke="url(#bg)" stroke-width="3"/></g></svg><span class="nm"><i class="fa-solid fa-heart"></i>فرحة الوالدين</span></button><button class="bx rv" data-i="5" style="--c:#e3c6ff" aria-label="بداية الطريق"><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8a5a"/><stop offset="1" stop-color="#0b3b28"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><ellipse class="glow" cx="60" cy="60" rx="44" ry="26" fill="var(--c)" opacity=".5"/><rect x="20" y="52" width="80" height="48" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="52" width="12" height="48" fill="url(#bg)"/><g class="lid"><rect x="14" y="34" width="92" height="22" rx="6" fill="url(#bb)" stroke="url(#bg)" stroke-width="2.5"/><rect x="54" y="34" width="12" height="22" fill="url(#bg)"/><path d="M60 34c-14-20-30-10-18-2 6 4 14 2 18 2zM60 34c14-20 30-10 18-2-6 4-14 2-18 2z" fill="none" stroke="url(#bg)" stroke-width="3"/></g></svg><span class="nm"><i class="fa-solid fa-road"></i>بداية الطريق</span></button></div>
+    <div class="cnt rv">فتحتِ <b id="n">0</b> من 6</div>
+  </section>
+
+  <section>
+    <h2 class="title rv"><i class="fa-solid fa-hands-praying"></i> أدعية لكِ <i class="fa-solid fa-hands-praying"></i></h2>
+    <div class="glass dua rv"><div class="spot"></div>
+      <p class="t" id="dt"></p>
+      <div class="dots" id="dd"></div>
+      <button class="nx" id="dn">دعاء آخر <i class="fa-solid fa-arrow-left"></i></button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title rv"><i class="fa-solid fa-star"></i> كلمة ختامية <i class="fa-solid fa-star"></i></h2>
+    <div class="glass final rv">
+      <div class="spot"></div>
+      <div class="txt">
+        <p>يا أمينة، لقد أفلحتِ ووفقتِ لخيري الدنيا والآخرة. لقد حملتِ في صدركِ كلام رب العالمين، فأبشري بوعد الله الصادق. جعلكِ الله من أهل القرآن الذين هم أهل الله وخاصته، ورفع بكِ القرآن درجات في الجنة.</p>
+        <p>ليكن هذا الإنجاز العظيم بداية طريق لا نهاية له، طريق التدبر والعمل والتبليغ. حفظكِ للقرآن هو أمانة عظيمة في عنقكِ، فاحفظيه يحفظكِ، واعملي به يرفعكِ الله في الدنيا والآخرة.</p>
+        <span class="hl">مباركٌ لكِ هذا الإنجاز، وجعله الله في ميزان حسناتكِ، ورفع بكِ درجاتكِ في جنات النعيم.</span>
+      </div>
+      <div class="prayer"><i class="fa-solid fa-quote-right"></i>اللهم اجعل القرآن ربيع قلوبنا، ونور صدورنا، وجلاء أحزاننا<i class="fa-solid fa-quote-left"></i></div>
+    </div>
+  </section>
+<div class="gamebtn rv"><p>بعد كل هذا، هل أنتِ مستعدة لتحدٍّ جميل؟</p><a class="btn" href="https://alambrator100k.github.io/Religious-question-game/" target="_blank" rel="noopener"><i class="fa-solid fa-circle-question"></i> ابدئي لعبة الأسئلة الدينية</a></div>
+</main>
+
+<footer class="rv">
+  <div class="big">كل عام وأنتِ إلى الله أقرب، وبكتابه أتقن، وبطاعته أحرص</div>
+  <small>تهنئة بمناسبة حفظ القرآن الكريم في شهر رمضان المبارك</small>
+</footer>
+
+<div id="cin" role="dialog" aria-modal="true"><div class="bar bt"></div><div class="bar bb"></div><div class="rays"></div><div class="halo"></div><div class="inner"><div class="cic"><i id="cicon" class="fa-solid"></i></div><h3 id="ct"></h3><p class="tx" id="cm"></p><button class="x" id="cx"><i class="fa-solid fa-xmark"></i> إغلاق</button></div></div>
+
+<audio id="bgAudio" loop preload="none"><source src="https://www.islamweb.net/php/athan/athan2.mp3" type="audio/mpeg"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="app.js"></script>
 <!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
 </body>
 </html>

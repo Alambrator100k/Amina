@@ -35,8 +35,6 @@
   <button id="skip" class="skip">تخطي <svg class="i" aria-hidden="true"><use href="#i-angles-left"/></svg></button>
 </div>
 
-<button id="audio" aria-label="الصوت"><svg class="i" aria-hidden="true" id="aicon"><use href="#i-volume-xmark"/></svg></button>
-
 <header class="hero">
   <div class="fx" id="fxh"></div>
   <div class="moon"><svg viewBox="0 0 100 100"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#d9a93a"/></linearGradient></defs><path d="M62 10a40 40 0 1 0 28 66A34 34 0 0 1 62 10z" fill="url(#g2)"/><path d="M78 22l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7-5.9-3.7-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z" fill="#fff6d6"/></svg></div>
@@ -153,9 +151,22 @@
   <small>تهنئة بمناسبة حفظ القرآن الكريم في شهر رمضان المبارك</small>
 </footer>
 
-<div id="cin" role="dialog" aria-modal="true"><div class="bar bt"></div><div class="bar bb"></div><div class="rays"></div><div class="halo"></div><div class="inner"><div class="cic"><svg class="i" aria-hidden="true" id="cicon"><use href="#i-star"/></svg></div><h3 id="ct"></h3><p class="tx" id="cm"></p><button class="x" id="cx"><svg class="i" aria-hidden="true"><use href="#i-xmark"/></svg> إغلاق</button></div></div>
+<div id="cin" role="dialog" aria-modal="true" aria-labelledby="ct">
+  <div class="csky"></div><div class="cstars"></div><div class="cpat"></div>
+  <div class="cmosq" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><defs><linearGradient id="mgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06231a"/><stop offset="1" stop-color="#020a06"/></linearGradient></defs><g fill="url(#mgd)"><path d="M0 176h1200v24H0z"/><path d="M524 176v-54c0-50 34-80 76-80s76 30 76 80v54z"/><path d="M446 176v-34c0-28 22-44 50-44s50 16 50 44v34z"/><path d="M654 176v-34c0-28 22-44 50-44s50 16 50 44v34z"/><path d="M356 176V92l16-16 16 16v84z"/><path d="M812 176V92l16-16 16 16v84z"/><path d="M268 176V118l11-11 11 11v58z"/><path d="M910 176V118l11-11 11 11v58z"/><path d="M84 176V132l9-9 9 9v44z"/><path d="M1098 176V132l9-9 9 9v44z"/></g><g fill="none" stroke="#f4cf72" stroke-width="1.4" opacity=".42"><path d="M524 176v-54c0-50 34-80 76-80s76 30 76 80v54"/><path d="M356 176V92l16-16 16 16v84"/><path d="M812 176V92l16-16 16 16v84"/><path d="M446 176v-34c0-28 22-44 50-44s50 16 50 44v34"/><path d="M654 176v-34c0-28 22-44 50-44s50 16 50 44v34"/></g></svg></div>
+  <div class="cmoon" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#d9a93a"/></linearGradient></defs><path d="M62 10a40 40 0 1 0 28 66A34 34 0 0 1 62 10z" fill="url(#cg)"/><path d="M78 22l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7-5.9-3.7-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z" fill="#fff6d6"/></svg></div>
+  <div class="rays"></div><div class="halo"></div>
+  <button class="cskip" id="cskip" aria-label="تخطي"><span>تخطي</span><svg class="i" aria-hidden="true"><use href="#i-angles-left"/></svg></button>
+  <div class="inner"><div class="card">
+    <span class="orn tl"></span><span class="orn tr"></span><span class="orn bl"></span><span class="orn br"></span>
+    <div class="cic"><svg class="i" aria-hidden="true" id="cicon"><use href="#i-star"/></svg></div>
+    <h3 id="ct"></h3>
+    <div class="cdiv" aria-hidden="true"><i></i></div>
+    <p class="tx" id="cm"></p>
+    <button class="x" id="cx"><svg class="i" aria-hidden="true"><use href="#i-xmark"/></svg> إغلاق</button>
+  </div></div>
+</div>
 
-<audio id="bgAudio" loop preload="none"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Beautiful_adhan.ogg/Beautiful_adhan.ogg.mp3" type="audio/mpeg"></audio>
 
 <script src="app.js" defer></script>
 <!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>

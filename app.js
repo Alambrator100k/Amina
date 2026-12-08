@@ -48,8 +48,7 @@ if('IntersectionObserver' in window){
 if(!reduce)loop();
 
 /* ---------- sound: synthesised in the browser (no files, no download) ---------- */
-var au=d.getElementById('bgAudio'),ab=d.getElementById('audio'),ai=d.getElementById('aicon');
-var AC=null,act=[],soundOn=true,athanOn=false,noiseBuf=null;
+var AC=null,act=[],noiseBuf=null;
 function ac(){
   if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}
   if(AC.state==='suspended')AC.resume();
@@ -87,23 +86,10 @@ var SND={
   win:function(c,t){beep(c,t,523.25,523.25,.45,.09);beep(c,t+.13,659.25,659.25,.5,.09);beep(c,t+.26,783.99,783.99,.8,.10)}
 };
 function ui(name){
-  if(!soundOn||athanOn)return;
-  var c=ac();if(!c||!SND[name])return;
+  if(!SND[name])return;
+  var c=ac();if(!c)return;
   try{stopAll();SND[name](c,c.currentTime+.02)}catch(e){}
 }
-function setA(on){soundOn=on;ai.querySelector('use').setAttribute('href',on?'#i-volume-high':'#i-volume-xmark');ab.setAttribute('aria-label',on?'إيقاف الصوت':'تشغيل الصوت');if(!on)ab.classList.remove('on')}
-function stopAthan(){try{au.pause()}catch(e){}athanOn=false;ab.classList.remove('on')}
-ab.onclick=function(){
-  ui('tap');
-  if(soundOn){setA(false);stopAthan();stopAll()}
-  else{
-    setA(true);au.volume=.7;
-    var pr=au.play();
-    if(pr&&pr.then)pr.then(function(){athanOn=true;ab.classList.add('on')}).catch(function(){});
-  }
-};
-setA(true);
-
 /* ---------- intro gate ---------- */
 var gate=d.getElementById('gate'),scs=[].slice.call(d.querySelectorAll('.sc')),gp=d.getElementById('gp'),
     si=-1,gdone=false,tm,T=[3000,3100,3100,3300,3400,3000];
@@ -186,6 +172,7 @@ function show(i,el){
   cin.setAttribute('data-fx',m.fx);
   var xb=d.getElementById('cx');
   xb.style.animationDelay=(1.9+ws.length*.12+.35).toFixed(2)+'s';
+  cin.classList.remove('fast');
   cin.classList.add('on');d.body.classList.add('lock');
   setTimeout(function(){fire(m.fx,col)},1000);
   if(!done[i]){done[i]=1;cnt++;el.classList.add('done');d.getElementById('n').textContent=cnt}
@@ -204,6 +191,8 @@ function close(){
   },600);
 }
 d.getElementById('cx').onclick=close;
+var cskip=d.getElementById('cskip');
+cskip.onclick=function(){if(cin.classList.contains('fast'))close();else{ui('tap');cin.classList.add('fast')}};
 addEventListener('keydown',function(e){if(e.key==='Escape'&&cin.classList.contains('on'))close()});
 d.querySelectorAll('.bx').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i,b)})});
 

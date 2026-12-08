@@ -17,11 +17,6 @@ body.lock{overflow:hidden}
 .btn{font-family:'Reem Kufi',sans-serif;font-size:1.25rem;border:0;cursor:pointer;color:#2a1c00;padding:14px 38px;border-radius:60px;background:linear-gradient(135deg,#fff0b8,var(--gold) 45%,var(--gold2));box-shadow:0 0 0 0 rgba(244,207,114,.6);animation:pulse 2.2s infinite;display:inline-flex;gap:10px;align-items:center}
 .btn:active{transform:scale(.96)}
 @keyframes pulse{70%{box-shadow:0 0 0 22px rgba(244,207,114,0)}100%{box-shadow:0 0 0 0 rgba(244,207,114,0)}}
-/* audio */
-#audio{position:fixed;left:16px;bottom:16px;z-index:60;width:50px;height:50px;border-radius:50%;border:1px solid rgba(244,207,114,.5);background:rgba(4,19,13,.65);backdrop-filter:blur(8px);color:var(--gold);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:.3s}
-#audio:hover{background:var(--gold);color:#2a1c00}
-#audio.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--gold);animation:ring 2s infinite}
-@keyframes ring{to{transform:scale(1.5);opacity:0}}
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px 90px;position:relative}
 .moon{position:relative;width:clamp(90px,22vw,140px);aspect-ratio:1;margin-bottom:10px;animation:float 6s ease-in-out infinite}
@@ -88,22 +83,49 @@ footer small{opacity:.7}
 .cnt{text-align:center;margin-top:26px;font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:1.15rem}
 .cnt b{font-size:1.5rem}
 /* cinema */
-#cin{position:fixed;inset:0;z-index:90;visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:12vh 22px;background:#020a06;opacity:0;transition:opacity .5s,visibility .5s;overflow:hidden}
+/* gift reveal */
+#cin{position:fixed;inset:0;z-index:90;visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(46px,7vh,86px) 16px clamp(46px,7vh,86px) 58px;background:#020a06;opacity:0;transition:opacity .55s,visibility .55s;overflow:hidden}
 #cin.on{visibility:visible;opacity:1}
-#cin .bar{position:absolute;left:0;right:0;height:11vh;background:#000;z-index:3;transition:transform .8s cubic-bezier(.7,0,.2,1)}
-#cin .bt{top:0;transform:translateY(-100%)}#cin .bb{bottom:0;transform:translateY(100%)}
-#cin.on .bar{transform:none}
-#cin .rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,var(--c) 0 5deg,transparent 5deg 20deg);opacity:.12;-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%);animation:rot 40s linear infinite;will-change:transform}
+#cin .csky{position:absolute;inset:0;background:radial-gradient(1100px 640px at 50% -18%,#0f4a31 0%,transparent 62%),radial-gradient(900px 620px at 12% 108%,#0b3a29 0%,transparent 60%),radial-gradient(820px 520px at 96% 92%,#12503a 0%,transparent 58%),#030f09}
+#cin .cstars{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><g fill='%23fff6d6'><circle cx='30' cy='40' r='1.6' opacity='.9'/><circle cx='120' cy='90' r='1.1' opacity='.55'/><circle cx='210' cy='30' r='1.9' opacity='.85'/><circle cx='262' cy='140' r='1.2' opacity='.5'/><circle cx='70' cy='200' r='1.5' opacity='.7'/><circle cx='168' cy='252' r='1' opacity='.5'/><circle cx='240' cy='228' r='1.7' opacity='.65'/><circle cx='22' cy='128' r='1' opacity='.45'/></g></svg>");background-size:300px 300px;animation:twk 7s ease-in-out infinite}
+@keyframes twk{50%{opacity:.42}}
+#cin .cpat{position:absolute;inset:0;opacity:.085;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23f4cf72' stroke-width='1'><path d='M40 4l9 21 22-9-9 22 21 9-21 9 9 22-22-9-9 21-9-21-22 9 9-22-21-9 21-9-9-22 22 9z'/></g></svg>");background-size:80px 80px;animation:drift 44s linear infinite}
+@keyframes drift{to{background-position:80px 80px}}
+#cin .cmosq{position:absolute;left:0;right:0;bottom:0;height:clamp(130px,27vh,240px);pointer-events:none}
+#cin .cmosq svg{width:100%;height:100%;display:block}
+#cin .cmoon{position:absolute;top:clamp(16px,3.6vh,42px);left:clamp(16px,5vw,58px);width:clamp(48px,10vw,82px);aspect-ratio:1;filter:drop-shadow(0 0 22px rgba(244,207,114,.55));animation:float 7s ease-in-out infinite}
+#cin .cmoon svg{width:100%;height:100%}
+#cin .rays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(from 0deg,var(--c) 0 5deg,transparent 5deg 20deg);opacity:.07;-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%);animation:rot 44s linear infinite;will-change:transform}
 @keyframes rot{to{transform:rotate(360deg)}}
-#cin .halo{position:absolute;left:50%;top:50%;width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 62%);opacity:.22;animation:hal 4s ease-in-out infinite}
-@keyframes hal{50%{transform:scale(1.15);opacity:.32}}
-#cin .inner{position:relative;z-index:2;max-width:760px}
-#cin .cic{width:96px;height:96px;margin:0 auto 18px;display:grid;place-items:center;font-size:2.4rem;border-radius:50%;color:#2a1c00;background:radial-gradient(circle at 30% 30%,#fff6d6,var(--c));box-shadow:0 0 60px var(--c)}
-#cin h3{font-family:'Aref Ruqaa',serif;font-size:clamp(2.2rem,9vw,4rem);color:var(--c);margin-bottom:14px;text-shadow:0 0 30px var(--c)}
-#cin .tx{font-family:'Amiri Quran',serif;font-size:clamp(1.35rem,5.2vw,2.2rem);line-height:2.3;color:#f4fbf6}
+#cin .halo{position:absolute;left:50%;top:50%;width:86vmin;height:86vmin;margin:-43vmin 0 0 -43vmin;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 62%);opacity:.16;animation:hal 5s ease-in-out infinite}
+@keyframes hal{50%{transform:scale(1.12);opacity:.26}}
+#cin .inner{position:relative;z-index:3;width:100%;max-width:660px;max-height:100%;display:flex}
+#cin .card{position:relative;width:100%;max-height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(24px,4.6vw,44px) clamp(20px,4.6vw,42px) clamp(20px,4vw,32px);border-radius:28px;background:linear-gradient(168deg,rgba(255,255,255,.10),rgba(4,24,16,.82));border:1px solid rgba(244,207,114,.4);box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 0 70px rgba(244,207,114,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);scrollbar-width:none}
+#cin .card::-webkit-scrollbar{width:0;height:0}
+#cin .card::before{content:"";position:absolute;inset:10px;border-radius:20px;border:1px solid rgba(244,207,114,.2);pointer-events:none}
+#cin .orn{position:absolute;width:24px;height:24px;border:2px solid rgba(244,207,114,.6);pointer-events:none}
+#cin .orn.tl{top:8px;right:8px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+#cin .orn.tr{top:8px;left:8px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}
+#cin .orn.bl{bottom:8px;right:8px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+#cin .orn.br{bottom:8px;left:8px;border-right:0;border-top:0;border-radius:0 0 0 12px}
+#cin .cic{width:86px;height:86px;margin:2px auto 16px;display:grid;place-items:center;font-size:2.05rem;border-radius:50%;color:#2a1c00;background:radial-gradient(circle at 32% 28%,#fff8dc,var(--c));box-shadow:0 0 44px var(--c),0 0 0 6px rgba(244,207,114,.13),0 0 0 12px rgba(244,207,114,.055)}
+#cin h3{font-family:'Aref Ruqaa',serif;font-size:clamp(1.85rem,7.4vw,3rem);line-height:1.5;color:var(--c);margin-bottom:4px;text-shadow:0 0 26px var(--c)}
+#cin .cdiv{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 16px;color:var(--c);opacity:.85}
+#cin .cdiv::before,#cin .cdiv::after{content:"";height:1px;width:clamp(40px,16vw,110px);background:linear-gradient(90deg,transparent,currentColor)}
+#cin .cdiv::after{transform:scaleX(-1)}
+#cin .cdiv i{width:9px;height:9px;transform:rotate(45deg);background:currentColor;display:block;box-shadow:0 0 10px currentColor}
+#cin .tx{font-family:'Amiri Quran',serif;font-size:clamp(1.22rem,4.6vw,1.85rem);line-height:2.35;color:#f6fbf7;text-wrap:pretty}
 #cin .tx span{display:inline-block;white-space:pre}
-#cin .x{margin-top:26px;font-family:'Reem Kufi',sans-serif;font-size:1.1rem;color:var(--c);background:transparent;border:1px solid var(--c);border-radius:40px;padding:9px 26px;cursor:pointer;opacity:0}
+#cin .x{margin-top:22px;font-family:'Reem Kufi',sans-serif;font-size:1.05rem;color:var(--c);background:transparent;border:1px solid var(--c);border-radius:40px;padding:9px 26px;cursor:pointer;transition:background .25s,color .25s;opacity:0;display:inline-flex;align-items:center;gap:8px}
 #cin .x:hover{background:var(--c);color:#1a1200}
+#cin .cskip{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:6;display:inline-flex;align-items:center;gap:7px;padding:12px 17px 12px 13px;border:1px solid rgba(244,207,114,.45);border-left:0;border-radius:0 16px 16px 0;background:rgba(3,15,9,.82);color:var(--gold);font-family:'Reem Kufi',sans-serif;font-size:.95rem;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:.25s}
+#cin .cskip span{white-space:nowrap;letter-spacing:.02em}
+#cin .cskip .i{font-size:.8rem;opacity:.85}
+#cin .cskip:hover{background:var(--gold);color:#1a1200}
+#cin.fast .tx span,#cin.fast .x,#cin.fast .cic,#cin.fast h3{animation-duration:.001s!important;animation-delay:0s!important}
+
+@media (max-width:860px){#cin{padding-left:96px}}
+
 
 .rot{margin-top:18px;height:2.4em;font-family:'Reem Kufi',sans-serif;font-size:clamp(1.05rem,4vw,1.4rem);color:var(--gold);position:relative;width:100%;max-width:700px}
 .rot span{position:absolute;inset:0;opacity:0;transition:opacity .8s,transform .8s;transform:translateY(10px)}
@@ -195,19 +217,19 @@ footer small{opacity:.7}
 .rv.in{opacity:1;translate:none}
 .i{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-.125em;flex:none}
 #cin .tx span{opacity:0;animation:wordIn .7s cubic-bezier(.215,.61,.355,1) both}
-@keyframes wordIn{from{opacity:0;scale:1.6}}
+@keyframes wordIn{from{opacity:0;scale:1.6}to{opacity:1;scale:1}}
 #cin[data-fx="glow"] .tx span{animation-name:wordGlow}
-@keyframes wordGlow{from{opacity:0;filter:blur(10px)}}
+@keyframes wordGlow{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
 #cin[data-fx="rain"] .tx span{animation-name:wordRain}
-@keyframes wordRain{from{opacity:0;translate:0 -30px}}
+@keyframes wordRain{from{opacity:0;translate:0 -30px}to{opacity:1;translate:0 0}}
 #cin[data-fx="rise"] .tx span{animation-name:wordRise}
-@keyframes wordRise{from{opacity:0;translate:0 30px;scale:.8}}
+@keyframes wordRise{from{opacity:0;translate:0 30px;scale:.8}to{opacity:1;translate:0 0;scale:1}}
 #cin.on .cic{animation:cicIn .9s cubic-bezier(.34,1.56,.64,1) .7s both}
 @keyframes cicIn{from{opacity:0;scale:0;rotate:-180deg}}
 #cin.on h3{animation:ttlIn .9s cubic-bezier(.215,.61,.355,1) 1.2s both}
 @keyframes ttlIn{from{opacity:0;translate:0 30px;letter-spacing:.3em}}
 #cin.on .x{animation:xIn .5s ease-out both}
-@keyframes xIn{from{opacity:0;translate:0 10px}}
+@keyframes xIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 .hero.in .moon{animation:eScale 1.2s cubic-bezier(.34,1.56,.64,1) both,float 6s ease-in-out 1.2s infinite}
 .hero.in .kicker{animation:eUp .8s cubic-bezier(.215,.61,.355,1) .6s both}
 .hero.in #h1 .w{animation:eUp2 1s cubic-bezier(.215,.61,.355,1) both}

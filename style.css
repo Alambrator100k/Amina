@@ -123,6 +123,9 @@ footer small{opacity:.7}
 #cin .cskip span{display:block;white-space:nowrap;padding:1px 0 3px}
 #cin .cskip .i{font-size:.85rem;opacity:.85;flex:none}
 
+/* dismissed gate must not intercept clicks (its scene layers stay visibility:visible) */
+#gate.off,#gate.off *{pointer-events:none!important}
+
 
 .rot{margin-top:18px;height:2.4em;font-family:'Reem Kufi',sans-serif;font-size:clamp(1.05rem,4vw,1.4rem);color:var(--gold);position:relative;width:100%;max-width:700px}
 .rot span{position:absolute;inset:0;opacity:0;transition:opacity .8s,transform .8s;transform:translateY(10px)}
